@@ -1,0 +1,165 @@
+<div class="home-content">
+  <style>
+    .section-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .input-text {
+      flex: 1;
+      min-width: 160px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.65rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-text:focus { border-color: var(--accent); }
+    .input-text::placeholder { color: var(--text2); }
+
+    .input-datetime {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-datetime:focus { border-color: var(--accent2); }
+
+    .submit-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.65rem 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .submit-btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .submit-btn.reminder-btn {
+      background: linear-gradient(135deg, var(--accent2), #e07b3a);
+      color: #1a0a00;
+    }
+
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .note-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      animation: noteIn 0.3s ease;
+      transition: border-color 0.2s;
+    }
+
+    @keyframes noteIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .note-item:hover { border-color: rgba(255,255,255,0.16); }
+
+    .note-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .note-body { flex: 1; }
+    .note-text { font-size: 0.9rem; line-height: 1.4; }
+
+    .note-reminder {
+      font-size: 0.75rem;
+      color: var(--accent2);
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+
+    .note-del {
+      background: none;
+      border: none;
+      color: var(--text2);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .note-del:hover { color: var(--accent); background: rgba(230,57,70,0.12); }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text2);
+    }
+    .empty-state .emoji { font-size: 3rem; margin-bottom: 0.75rem; }
+    .empty-state p { font-size: 0.9rem; }
+  </style>
+
+  <!-- Обычная заметка -->
+  <div class="card-form">
+    <p class="section-title">Новая заметка</p>
+    <form id="note-form">
+      <div class="form-row">
+        <input class="input-text" type="text" id="note-input" placeholder="Введите текст заметки..." required>
+        <button class="submit-btn" type="submit">Добавить</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Заметка с напоминанием -->
+  <div class="card-form">
+    <p class="section-title">⏰ Заметка с напоминанием</p>
+    <form id="reminder-form">
+      <div class="form-row">
+        <input class="input-text" type="text" id="reminder-text" placeholder="Текст напоминания..." required>
+        <input class="input-datetime" type="datetime-local" id="reminder-time" required>
+        <button class="submit-btn reminder-btn" type="submit">+ Напомнить</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Список заметок -->
+  <p class="section-title">Мои заметки</p>
+  <ul id="notes-list" class="notes-list"></ul>
+</div>
